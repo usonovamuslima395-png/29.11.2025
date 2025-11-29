@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Polls index</title>
+</head>
+<body>
+  <h1>Вопросы</h1>
+
+  {% if latest_question_list %}
+    <ul>
+      {% for q in latest_question_list %}
+        <li>
+          <a href="{% url 'polls:detail' q.id %}">{{ q.question_text }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Вопросов нет</p>
+  {% endif %}
+</body>
+</html>
